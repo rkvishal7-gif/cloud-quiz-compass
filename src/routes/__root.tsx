@@ -106,6 +106,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         href: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap",
       },
     ],
+    // PulseBot chat widget (reads its settings from the data-* attributes).
+    scripts: [
+      {
+        src: "https://chat-widget-lite--5qtv453h.preview.emergentagent.com/api/widget.js",
+        async: true,
+        "data-bot-name": "PulseBot",
+        "data-greeting": "Hi! I’m PulseBot. How can I help?",
+        "data-accent": "#10B981",
+        "data-position": "right",
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,
