@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- PWA is manifest-only (public/manifest.webmanifest + icons, head tags in __root.tsx); no service worker or vite-plugin-pwa unless the user asks for offline use. Why: service workers break previews and were not requested.
+- Quiz questions live in src/lib/questions.ts (first option of each row is the correct one); drawing, shuffling and scoring live in src/lib/quiz.ts and are covered by src/test/quiz.test.ts. Why: keeps content edits separate from logic.
+- The app has no backend; do not add one for the quiz itself. Why: the user wants credit use kept low.
